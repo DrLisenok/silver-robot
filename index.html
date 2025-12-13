@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VAB Boost - Буст аккаунтов Valorant</title>
+    <link rel="stylesheet" href="style.css?v=5">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+    <!-- Preload критичных шрифтов -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;600;700&family=Roboto:wght@300;400;500&display=swap" as="style">
+</head>
+<body>
+    <!-- Шапка и навигация -->
+    <header class="main-header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <span class="logo-text">VAB <span class="logo-highlight">BOOST</span></span>
+            </a>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-home"></i> Главная</a></li>
+                    <li><a href="pricing.html"><i class="fas fa-tags"></i> Услуги и цены</a></li>
+                    <li><a href="#contacts"><i class="fas fa-headset"></i> Контакты</a></li>
+                    <li><a href="terms.html"><i class="fas fa-file-contract"></i> Соглашение</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <button id="cart-toggle" class="btn btn-cart">
+                    <i class="fas fa-shopping-cart"></i> Корзина (<span id="cart-count">0</span>)
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Боковая панель корзины -->
+    <aside id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3><i class="fas fa-shopping-bag"></i> Ваш заказ</h3>
+            <button id="cart-close" class="close-btn">&times;</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Сюда динамически добавляются товары -->
+            <p class="empty-cart-msg">Ваша корзина пуста</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <strong>Итого:</strong> <span id="cart-total-price">0</span> ₽
+            </div>
+            <button id="checkout-btn" class="btn btn-primary btn-block" disabled>Перейти к оплате</button>
+        </div>
+    </aside>
+    <div id="cart-overlay" class="cart-overlay"></div>
+
+    <!-- Главный экран (Hero Section) -->
+    <section class="hero">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">ВЗЛЕТАЙ В <span class="text-gradient">ТОП</span> С VAB BOOST</h1>
+                <p class="hero-subtitle">Профессиональный буст аккаунтов в Valorant. Быстро, безопасно, анонимно. Доверь свой прогресс нам.</p>
+                <div class="hero-buttons">
+                    <a href="pricing.html" class="btn btn-primary btn-lg">
+                        Выбрать услугу <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a href="#features" class="btn btn-outline btn-lg">
+                        Как это работает?
+                    </a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <!-- Ленивая загрузка изображения -->
+                <div class="visual-placeholder">
+                    <img src="assets/images/placeholder-low.jpg" 
+                         data-src="assets/images/valorant-hero.png" 
+                         alt="Valorant Boost"
+                         loading="lazy"
+                         class="lazy-image hero-image">
+                    <noscript>
+                        <img src="assets/images/valorant-hero.png" alt="Valorant Boost" class="hero-image">
+                    </noscript>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция "Почему мы" -->
+    <section id="features" class="section features">
+        <div class="container">
+            <h2 class="section-title">Почему выбирают <span class="text-gradient">нас</span>?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Полная безопасность</h3>
+                    <p>Используем VPN и многоуровневое шифрование. Ваш аккаунт защищён как никогда.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Скорость выполнения</h3>
+                    <p>Среднее время буста одного ранга — 24 часа. Гарантия сроков или возврат средств.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-secret"></i>
+                    </div>
+                    <h3>100% анонимность</h3>
+                    <p>Никто не узнает, что вы использовали буст. Никаких упоминаний в игре.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>Поддержка 24/7</h3>
+                    <p>Наша команда отвечает на вопросы в любое время через Telegram или Discord.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция отзывов (заглушка для будущей реализации) -->
+    <section class="section reviews">
+        <div class="container">
+            <h2 class="section-title">Отзывы <span class="text-gradient">клиентов</span></h2>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <img src="assets/images/avatar-placeholder.jpg" 
+                         data-src="assets/images/avatar1.jpg" 
+                         alt="Аватар пользователя"
+                         loading="lazy"
+                         class="lazy-image review-avatar">
+                    <h4>Алексей, Москва</h4>
+                    <div class="review-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="review-text">"Подняли с Gold 2 до Platinum 1 за 2 дня. Все четко, без вопросов. Рекомендую!"</p>
+                </div>
+                <div class="review-card">
+                    <img src="assets/images/avatar-placeholder.jpg" 
+                         data-src="assets/images/avatar2.jpg" 
+                         alt="Аватар пользователя"
+                         loading="lazy"
+                         class="lazy-image review-avatar">
+                    <h4>Дмитрий, СПб</h4>
+                    <div class="review-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="review-text">"Прогрели аккаунт, теперь матчмейкинг стал адекватнее. Спасибо за работу!"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="main-footer" id="contacts">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>VAB BOOST</h4>
+                    <p>Профессиональный сервис буста аккаунтов Valorant. Мы делаем ваш игровой опыт ярче.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-discord"></i></a>
+                        <a href="#"><i class="fab fa-vk"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Услуги</h4>
+                    <ul>
+                        <li><a href="pricing.html">Буст ранга</a></li>
+                        <li><a href="pricing.html">Прогрев аккаунта</a></li>
+                        <li><a href="pricing.html">Обучение</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Правовая информация</h4>
+                    <ul>
+                        <li><a href="terms.html">Пользовательское соглашение</a></li>
+                        <li><a href="privacy.html">Политика конфиденциальности</a></li>
+                        <li><a href="#">Оферта</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <ul class="contact-list">
+                        <li><i class="fas fa-envelope"></i> support@vab-boost.ru</li>
+                        <li><i class="fab fa-telegram"></i> @vab_boost_support</li>
+                        <li><i class="fas fa-phone"></i> +7 (XXX) XXX-XX-XX</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="footer-divider">
+            <div class="footer-bottom">
+                <p>&copy; <span id="current-year">2023</span> VAB Boost. Все права защищены.</p>
+                <p>ИП Иванов А.А. (данные самозанятого для ЮKassa)</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Подключение скриптов -->
+    <script src="script.js?v=2"></script>
+    <script src="yookassa.js?v=2"></script>
+    <script>
+        // Простая инициализация года в футере
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
